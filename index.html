@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Scopri DSLT | Voyager™</title>
+  <meta name="description" content="Breve video informativo sul trattamento laser DSLT per il glaucoma. Contenuto riservato a operatori sanitari.">
+  <style>
+    :root { --bg:#0b0e12; --fg:#ffffff; --accent:#00c2ff; --muted:#a0a7b4; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial; }
+    .wrap { min-height:100svh; display:grid; place-items:center; padding:24px; }
+    .card { width:min(960px,100%); text-align:center; }
+    h1 { font-size:clamp(22px,3vw,32px); margin:8px 0 4px; }
+    p.lead { color:var(--muted); margin:0 0 16px; }
+    video, .poster { width:100%; border-radius:12px; background:#000; }
+    footer { margin-top:16px; font-size:14px; color:var(--muted); }
+    .btn { display:inline-block; margin-top:12px; padding:10px 16px; border-radius:8px; background:var(--accent); color:#001018; text-decoration:none; font-weight:600; }
+    /* HCP soft‑gate */
+    #hcpGate { position:fixed; inset:0; background:rgba(11,14,18,.92); display:none; align-items:center; justify-content:center; z-index:9999; }
+    #hcpGate .box { background:#12161d; color:#fff; padding:24px; border-radius:12px; width:min(460px,90%); text-align:center; }
+    #hcpGate .actions{ display:flex; gap:12px; justify-content:center; margin-top:12px; }
+    #hcpGate button{ padding:10px 14px; border-radius:8px; border:0; cursor:pointer; font-weight:600; }
+    #hcpYes{ background:#00e0b8; color:#01221c; } #hcpNo{ background:#2a3240; color:#fff; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <main class="card" role="main" aria-labelledby="tit">
+      <h1 id="tit">Voyager™ DSLT</h1>
+      <p class="lead">Contenuto informativo per operatori sanitari.</p>
+
+      <!-- Video: autoplay silenzioso, inline, loop. Autoplay è affidabile se muted + playsinline. -->
+      <!-- Safari/iOS richiede playsinline per evitare il full screen e consiglia MP4/H.264. -->
+      <!-- Fonte: MDN/Apple. -->
+      <video id="v" class="player" playsinline muted autoplay loop controls
+             preload="metadata" poster="assets/images/poster.jpg">
+        <source src="assets/video/dslt.mp4" type="video/mp4" />
+        <p>Il tuo browser non supporta il video HTML5. <a href="assets/video/dslt.mp4">Scarica il video</a>.</p>
+      </video>
+
+      <a class="btn" href="https://www.alcon.com/" target="_blank" rel="noopener">Scopri di più</a>
+
+      <footer>
+        <div>© Alcon. Tutti i diritti riservati.</div>
+        <div>Questo contenuto è destinato esclusivamente a professionisti sanitari. Nessun claim promozionale.</div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Soft‑gate HCP (facoltativo) -->
+  <div id="hcpGate" aria-modal="true" role="dialog">
+    <div class="box">
+      <h2>Sei un operatore sanitario?</h2>
+      <p>Per accedere ai contenuti conferma di essere un HCP.</p>
+      <div class="actions">
+        <button id="hcpYes">Sì, sono HCP</button>
+        <button id="hcpNo">No</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // HCP gate: memorizza solo in sessione (no cookie) per la sessione corrente.
+    (function(){
+      var gate = document.getElementById('hcpGate');
+      var h = sessionStorage.getItem('hcp-ok');
+      if(!h){ gate.style.display = 'flex'; }
+      document.getElementById('hcpYes').onclick = function(){
+        sessionStorage.setItem('hcp-ok','1'); gate.style.display='none';
+        var v = document.getElementById('v'); if (v && v.paused) { v.play().catch(()=>{}); }
+      };
+      document.getElementById('hcpNo').onclick = function(){
+        window.location.href = 'https://www.alcon.com/';
+      };
+    })();
+  </script>
+</body>
+</html>
